@@ -6,6 +6,12 @@
 
 <p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS extension for Linux.</b></p>
 
+<p align="center">
+  <img src="docs/mygs-game-page.jpg" width="820" alt="A game's page in MyGS">
+</p>
+
+<p align="center"><sub>How a game looks in MyGS. This one is an invented parody, not a game that runs in KytyPS5.</sub></p>
+
 A modified build of the [KytyPS5](https://github.com/Jetsku/KytyPS5) PlayStation 5 emulator,
 packaged as an extension for [MyGS](https://github.com/my-game-station). It carries its own compatibility, stability and performance
 work on top of upstream, plus the adapter that lets MyGS list, configure, launch and capture games.
