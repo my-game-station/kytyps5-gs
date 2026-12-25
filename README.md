@@ -4,16 +4,17 @@
 
 <h1 align="center">KytyPS5 for MyGS</h1>
 
-<p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS extension for Linux.</b></p>
+<p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS add-on for Linux.</b></p>
 
 <p align="center">
-  <img src="docs/mygs-game-page.jpg" width="820" alt="A game's page in MyGS">
+  <img src="docs/screenshots/astro-bot-in-mygs.jpg" width="420" alt="Astro Bot's page in MyGS">
+  <img src="docs/screenshots/ps5-01.png" width="420" alt="Astro Bot running in KytyPS5">
 </p>
 
-<p align="center"><sub>How a game looks in MyGS. This one is an invented parody, not a game that runs in KytyPS5.</sub></p>
+<p align="center"><sub>Astro Bot in MyGS, and running in KytyPS5.</sub></p>
 
 A modified build of the [KytyPS5](https://github.com/Jetsku/KytyPS5) PlayStation 5 emulator,
-packaged as an extension for [MyGS](https://github.com/my-game-station). It carries its own compatibility, stability and performance
+packaged as an add-on for [MyGS](https://github.com/my-game-station). It carries its own compatibility, stability and performance
 work on top of upstream, plus the adapter that lets MyGS list, configure, launch and capture games.
 
 The emulator also runs on its own: the Qt launcher (`kyty_launcher`) is kept as a standalone app.
@@ -49,7 +50,7 @@ KytyPS5 is in the official list of [MyGS](https://github.com/my-game-station): o
 KytyPS5. MyGS installs the latest release package (Linux x86_64) and keeps your existing saves, trophies and settings when
 you point the `runtime_root` setting at an existing KytyPS5 folder. Stable releases are built from `main`; testing
 versions from the `testing` branch are GitHub pre-releases and show in MyGS's Testing channel. Details,
-source builds and the release steps are under [Install as a MyGS extension](#install-as-a-mygs-extension).
+source builds and the release steps are under [Install as a MyGS add-on](#install-as-a-mygs-add-on).
 
 To build it yourself, clone with submodules:
 
@@ -97,6 +98,41 @@ Community game test results are available in the
 
 Compatibility, stability, and performance can vary between versions. You may encounter crashes
 or graphical glitches, so please include the version you tested when reporting an issue.
+
+## Screenshots
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <strong>Demon's Souls</strong><br>
+      <img src="docs/screenshots/ps5-02.png" width="400" alt="Demon's Souls running in KytyPS5">
+    </td>
+    <td align="center">
+      <strong>Cyberpunk 2077</strong><br>
+      <img src="docs/screenshots/ps5-07.png" width="400" alt="Cyberpunk 2077 running in KytyPS5">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>SILENT HILL: The Short Message</strong><br>
+      <img src="docs/screenshots/ps5-05.png" width="400" alt="SILENT HILL: The Short Message running in KytyPS5">
+    </td>
+    <td align="center">
+      <strong>UFC 6</strong><br>
+      <img src="docs/screenshots/ps5-06.jpg" width="400" alt="UFC 6 running in KytyPS5">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Astro Bot</strong><br>
+      <img src="docs/screenshots/ps5-01.png" width="400" alt="Astro Bot running in KytyPS5">
+    </td>
+    <td align="center">
+      <strong>MLB The Show 23</strong><br>
+      <img src="docs/screenshots/ps5-08.png" width="400" alt="MLB The Show 23 running in KytyPS5">
+    </td>
+  </tr>
+</table>
 
 ## Contributing
 
@@ -472,9 +508,9 @@ upscaler replaced and why any others kept the game's pass.
 | --- | --- | --- |
 | Astro Bot (PPSA21567) | `assets/upscalers/PPSA21567.json` | 01.019.000 |
 
-## Install as a MyGS extension
+## Install as a MyGS add-on
 
-This repository is a MyGS emulator extension (`myextension.toml`,
+This repository is a MyGS emulator add-on (`myextension.toml`,
 adapter `kyty-ags-adapter`). MyGS installs the release
 package for the latest release and falls back to a source build when the release has none.
 
