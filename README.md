@@ -1,9 +1,19 @@
-# KytyPS5-AGS
+<p align="center">
+  <img src="assets/ags/icon.png" width="128" alt="">
+</p>
+
+<h1 align="center">KytyPS5 for MyGS</h1>
+
+<p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS extension for Linux.</b></p>
+
+<p align="center">
+  <img src="docs/screenshots/ps5-01.png" width="400" alt="Astro Bot running in KytyPS5">
+  <img src="docs/screenshots/ps5-02.png" width="400" alt="Demon's Souls running in KytyPS5">
+</p>
 
 A modified build of the [KytyPS5](https://github.com/Jetsku/KytyPS5) PlayStation 5 emulator,
-packaged as an emulator extension for [MyGS](https://github.com/my-game-station) (a game host that
-streams to phones, laptops and TVs). It carries its own compatibility, stability and performance
-work on top of upstream, plus the adapter that lets AGS list, configure, launch and capture games.
+packaged as an extension for [MyGS](https://github.com/my-game-station). It carries its own compatibility, stability and performance
+work on top of upstream, plus the adapter that lets MyGS list, configure, launch and capture games.
 
 The emulator also runs on its own: the Qt launcher (`kyty_launcher`) is kept as a standalone app.
 
@@ -20,26 +30,25 @@ The emulator also runs on its own: the Qt launcher (`kyty_launcher`) is kept as 
   See [gaming efficiency](docs/GAMING-EFFICIENCY-OCT26.md),
   [pipeline prefetch](docs/PIPELINE-PREFETCH-FAST-FIRST.md),
   [int21 stability](docs/INT21-STABILITY-OCT25.md) and the [hang watchdog](docs/HANG-WATCHDOG.md).
-- **Controllers:** DualSense audio, haptics and gyro through the virtual controller AGS provides
+- **Controllers:** DualSense audio, haptics and gyro through the virtual controller MyGS provides
   ([controller audio](docs/dualsense-controller-audio.md)).
-- **AGS integration:** the `kyty-ags-adapter` (AGS extension protocol 2: library, settings and game
+- **MyGS integration:** the `kyty-ags-adapter` (MyGS extension protocol 2: library, settings and game
   pages, cheats, trophies, additional content, metrics). Streamscope captures the emulator's
-  fullscreen SDL/Vulkan window inside its nested display. The [AGS session socket](docs/AGS_SESSION.md)
+  fullscreen SDL/Vulkan window inside its nested display. The [MyGS session socket](docs/AGS_SESSION.md)
   carries subscribed emulator metrics. Resolution, frame rate, full screen, hide cursor and HDR
-  come from AGS settings. The standalone launcher and local AGS launches use the normal window and
-  their fullscreen preference. HDR stays off for now: the AGS stream is 8-bit SDR, and HDR output
+  come from MyGS settings. The standalone launcher and local MyGS launches use the normal window and
+  their fullscreen preference. HDR stays off for now: the MyGS stream is 8-bit SDR, and HDR output
   from this emulator currently looks clipped.
 
 Release notes: [docs/release-notes.md](docs/release-notes.md).
 
 ## Install
 
-In AGS open **Settings**, **Emulators**, **Add emulator**, paste
-`https://github.com/my-game-station/kytyps5-gs` and confirm. AGS installs the latest release package
-(Linux x86_64) and keeps your existing saves, trophies and settings when you point the
-`runtime_root` setting at an existing KytyPS5 folder. Stable releases are built from `main`; testing
-versions from the `testing` branch are GitHub pre-releases and show in AGS's Testing channel. Details,
-source builds and the release steps are under [Install as an AGS extension](#install-as-an-ags-extension).
+KytyPS5 is in the official list of [MyGS](https://github.com/my-game-station): open the Store in the app and choose
+KytyPS5. MyGS installs the latest release package (Linux x86_64) and keeps your existing saves, trophies and settings when
+you point the `runtime_root` setting at an existing KytyPS5 folder. Stable releases are built from `main`; testing
+versions from the `testing` branch are GitHub pre-releases and show in MyGS's Testing channel. Details,
+source builds and the release steps are under [Install as a MyGS extension](#install-as-a-mygs-extension).
 
 To build it yourself, clone with submodules:
 
@@ -428,7 +437,7 @@ debugging options.
 
 ### Display and latency settings
 
-These are game settings in the launcher and in the AGS adapter, all off by default:
+These are game settings in the launcher and in the MyGS adapter, all off by default:
 
 - **Native resolution on scaled desktops** (`--native-resolution`, Linux): with Wayland desktop
   scaling the window otherwise gets a scaled surface that the compositor stretches (2560x1440 for
@@ -499,20 +508,19 @@ upscaler replaced and why any others kept the game's pass.
 | --- | --- | --- |
 | Astro Bot (PPSA21567) | `assets/upscalers/PPSA21567.json` | 01.019.000 |
 
-## Install as an AGS extension
+## Install as a MyGS extension
 
-This repository is an AGS emulator extension (`myextension.toml`,
-adapter `kyty-ags-adapter`). In AGS open **Settings**, **Emulators**,
-**Add emulator**, paste `https://github.com/my-game-station/kytyps5-gs` and confirm. AGS installs the release
+This repository is a MyGS emulator extension (`myextension.toml`,
+adapter `kyty-ags-adapter`). MyGS installs the release
 package for the latest release and falls back to a source build when the release has none.
 
-The release package is Linux x86_64 only. On aarch64 there is no matching package, so AGS falls back to a
+The release package is Linux x86_64 only. On aarch64 there is no matching package, so MyGS falls back to a
 source build, which is untested.
 
-The adapter speaks AGS extension protocol 2 (0.10.0 and newer). A protocol 2 release installs only on an AGS
-that speaks protocol 2; an older AGS offers it and fails to install it.
+The adapter speaks MyGS extension protocol 2 (0.10.0 and newer). A protocol 2 release installs only on a MyGS
+that speaks protocol 2; an older MyGS offers it and fails to install it.
 
-Building from source (the AGS fallback) needs:
+Building from source (the MyGS fallback) needs:
 
 - Qt 6.8 or newer with the Concurrent, Network, Widgets and DBus components, installed system-wide.
   CMake finds Qt only from system paths, so a Qt under `~/Qt` is not used.
@@ -523,7 +531,7 @@ Building from source (the AGS fallback) needs:
   libxrandr-dev libxss-dev libxtst-dev lld ninja-build pkg-config wayland-protocols` plus the distribution's
   Qt 6 development packages.
 - Network access during configure: CMake clones several third-party libraries (SHA-pinned) with git.
-- AGS runs the build with only `PATH`, `HOME` and `LANG` in the environment.
+- MyGS runs the build with only `PATH`, `HOME` and `LANG` in the environment.
 
 ### Releases: stable and testing
 
@@ -531,15 +539,15 @@ Two branches feed releases. `main` holds the stable versions; `testing` is ahead
 versions that are not yet tested. The tag name selects the channel, and the `ags-release.yml` workflow
 refuses a tag whose commit is not on the matching branch:
 
-| Tag | Built from | GitHub release | AGS channel | Manifest version |
+| Tag | Built from | GitHub release | MyGS channel | Manifest version |
 | --- | --- | --- | --- | --- |
 | `vX.Y.Z` | `main` | full release | Stable | `X.Y.Z` |
 | `vX.Y.Z-testing.N` | `testing` | pre-release | Testing | `X.Y.Z-testing.N` |
 
 `myextension.toml` declares both channels in `[[channels]]`: Stable takes full releases tagged
-`vX.Y.Z`, Testing takes pre-releases tagged `vX.Y.Z-testing.N`, and AGS shows exactly these two. AGS
+`vX.Y.Z`, Testing takes pre-releases tagged `vX.Y.Z-testing.N`, and MyGS shows exactly these two. MyGS
 reads the channels from the manifest at the newest release tag. A testing version therefore shows in
-AGS's Testing channel, and its version `X.Y.Z-testing.N` differs from the later stable `X.Y.Z`, so AGS sees them as
+MyGS's Testing channel, and its version `X.Y.Z-testing.N` differs from the later stable `X.Y.Z`, so MyGS sees them as
 different versions. Number testing builds of the same `X.Y.Z` from 1 upwards.
 
 To cut a stable release from `main`:
