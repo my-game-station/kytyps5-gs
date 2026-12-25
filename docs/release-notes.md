@@ -1,3 +1,9 @@
+# KytyPS5 0.12.0: MyGS names
+
+This version needs MyGS with the same names; it does not work with MyGS 0.52.3 or older.
+
+- **Names:** the adapter is `kytyps5-adapter`, the package `kytyps5-<version>-linux-x86_64.tar.zst`, and the session variables are `MSS_*` only.
+
 # KytyPS5 0.11.0: the MyGS extension
 
 This version needs a current MyGS host, one that speaks extension protocol 2.
