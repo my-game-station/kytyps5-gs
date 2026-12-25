@@ -867,7 +867,7 @@ static void WindowCreate(WindowContext& context) {
 		SDL_SetHint(SDL_HINT_VIDEO_WAYLAND_SCALE_TO_DISPLAY, "1");
 	}
 #endif
-	// Keep the AGS virtual controller active while the game window gains or loses focus.
+	// Keep the MyGS virtual controller active while the game window gains or loses focus.
 	const char* const session_socket = Streaming::SessionSocket();
 	if (session_socket != nullptr) {
 		SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");

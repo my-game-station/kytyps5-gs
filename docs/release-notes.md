@@ -1,13 +1,13 @@
 # KytyPS5 0.11.0: the MyGS extension
 
-This version needs a current MyGS host, one that reads `myextension.toml` and speaks extension protocol 2. An older AGS cannot install it.
+This version needs a current MyGS host, one that speaks extension protocol 2.
 
-- **Manifest:** `ags-extension.toml` is now `myextension.toml`, in the repository and in the package. It says `protocol = 2` and `roles = ["emulator"]`. Protocol 1 methods are gone.
+- **Manifest:** `myextension.toml`, in the repository and in the package, says `protocol = 2` and `roles = ["emulator"]`. Protocol 1 methods are gone.
 - **Game page:** settings per `Kyty.ini` group, Game info, Additional content, Trophies, and a Cheats list with a Fetch cheats button. A "Launch without cheats" variant starts the game with cheats off.
 - **Values and actions:** settings read and write at game and machine scope; Fetch cheats is an action.
-- **Launch:** `launch.plan` takes registry key names such as `display.resolution`, and registry language names (Steam names such as `english`, `koreana`) besides BCP-47 tags. The adapter does not pass on environment names that start with `MYGS_`, `MSS_` or `AGS_`.
+- **Launch:** `launch.plan` takes registry key names such as `display.resolution`, and registry language names (Steam names such as `english`, `koreana`) besides BCP-47 tags. The adapter does not pass on environment names that start with `MYGS_` or `MSS_`.
 - **Streaming:** the host captures the game through Streamscope. The emulator's own frame export is gone, and a streamed game fills the Streamscope display.
-- **Session:** the emulator reads `MSS_SESSION_SOCKET`, `MSS_SESSION_PROTOCOL` (`1` or `2`) and `MSS_SESSION_FPS_FILE`, and falls back to the `AGS_` names from an older host.
+- **Session:** the emulator reads `MSS_SESSION_SOCKET`, `MSS_SESSION_PROTOCOL` (`1` or `2`) and `MSS_SESSION_FPS_FILE`.
 - **Events:** `session.started`, `session.ended` and `page.changed`.
 
 # KytyPS5 U59 int22

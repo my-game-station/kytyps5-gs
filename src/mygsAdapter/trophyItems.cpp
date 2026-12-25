@@ -120,7 +120,7 @@ QJsonObject Banner(const QJsonArray& cards) {
 	return {{"id", "kyty.trophies"},
 	        {"surface", "banner"},
 	        {"title", "Trophies"},
-	        {"icon", "assets/ags/actions/trophies.svg"},
+	        {"icon", "assets/mygs/actions/trophies.svg"},
 	        {"items", QJsonArray {QJsonObject {{"id", "trophies"},
 	                                           {"kind", "cards"},
 	                                           {"label", "Trophies"},

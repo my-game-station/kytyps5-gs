@@ -5,7 +5,7 @@ add_subdirectory("${KYTY_SOURCE_DIR}/updater" "${CMAKE_CURRENT_BINARY_DIR}/updat
 set(CMAKE_AUTOUIC_SEARCH_PATHS forms)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-# Reusable, widget-free code shared with the AGS adapter.
+# Reusable, widget-free code shared with the MyGS adapter.
 include(coreSources.cmake)
 find_package(Qt6 6.8 COMPONENTS Core Gui Network Concurrent REQUIRED)
 add_library(kyty_launcher_core STATIC ${launcher_core_sources})

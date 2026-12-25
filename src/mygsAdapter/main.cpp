@@ -1,9 +1,9 @@
-// kyty-ags-adapter: describes KytyPS5 to AGS over framed JSON on stdin and stdout
+// kytyps5-adapter: describes KytyPS5 to MyGS over framed JSON on stdin and stdout
 // (extension protocol 2). It never starts the emulator.
 //
 // Framing rules: a frame larger than 1 MiB, or a frame that is not a JSON object, cannot be
 // answered (there is no id to echo) and means the stream is no longer trustworthy: the adapter
-// logs to stderr and exits with code 2, and AGS restarts it. A message without `id` is a
+// logs to stderr and exits with code 2, and MyGS restarts it. A message without `id` is a
 // notification and gets no reply. An `id` that is not an integer is answered with
 // `invalid-params`, echoing the id as received. EOF exits 0.
 #include "adapter.h"
@@ -37,15 +37,15 @@ bool WriteAll(const QByteArray& data) {
 }
 
 void Send(const QJsonObject& message) {
-	auto frame = AgsFrame::Encode(message);
+	auto frame = MygsFrame::Encode(message);
 	if (frame.isEmpty() && message.contains(QStringLiteral("id"))) {
-		frame = AgsFrame::Encode(
+		frame = MygsFrame::Encode(
 		    QJsonObject {{"id", message[QStringLiteral("id")]},
 			             {"error", QJsonObject {{"code", "failed"},
 			                                    {"message", "The reply is larger than 1 MiB."}}}});
 	}
 	if (!frame.isEmpty() && !WriteAll(frame)) {
-		fprintf(stderr, "kyty-ags-adapter: cannot write to AGS, stopping\n");
+		fprintf(stderr, "kytyps5-adapter: cannot write to MyGS, stopping\n");
 		QCoreApplication::exit(1);
 	}
 }
@@ -61,12 +61,12 @@ bool Handle(Adapter& adapter, const QByteArray& payload) {
 	QJsonParseError error {};
 	const auto      document = QJsonDocument::fromJson(payload, &error);
 	if (error.error != QJsonParseError::NoError || !document.isObject()) {
-		fprintf(stderr, "kyty-ags-adapter: message is not a JSON object, stopping\n");
+		fprintf(stderr, "kytyps5-adapter: message is not a JSON object, stopping\n");
 		return false;
 	}
 	const auto request = document.object();
 	if (!request.contains(QStringLiteral("id"))) {
-		return true; // a notification from AGS; protocol 2 sends the adapter none
+		return true; // a notification from MyGS; protocol 2 sends the adapter none
 	}
 	const auto id = request.value(QStringLiteral("id"));
 	if (!IsInteger(id)) {
@@ -97,15 +97,15 @@ bool Handle(Adapter& adapter, const QByteArray& payload) {
 
 int main(int argc, char* argv[]) {
 	// Only protocol frames may reach stdout: keep the real stdout private and send anything else
-	// that writes to fd 1 (libraries, printf) to stderr, which AGS logs.
+	// that writes to fd 1 (libraries, printf) to stderr, which MyGS logs.
 	g_out = ::dup(STDOUT_FILENO);
 	if (g_out < 0 || ::dup2(STDERR_FILENO, STDOUT_FILENO) < 0) {
-		fprintf(stderr, "kyty-ags-adapter: cannot set up stdout\n");
+		fprintf(stderr, "kytyps5-adapter: cannot set up stdout\n");
 		return 1;
 	}
 	::fcntl(g_out, F_SETFD, FD_CLOEXEC);
 	QCoreApplication app(argc, argv);
-	QCoreApplication::setApplicationName(QStringLiteral("kyty-ags-adapter"));
+	QCoreApplication::setApplicationName(QStringLiteral("kytyps5-adapter"));
 
 	Adapter adapter(QDir::currentPath(), QCoreApplication::applicationDirPath(), Send);
 
@@ -129,10 +129,10 @@ int main(int argc, char* argv[]) {
 		notifier.setEnabled(false);
 		QByteArray payload;
 		for (;;) {
-			const auto next = AgsFrame::Take(buffer, payload);
-			if (next == AgsFrame::Next::NeedMore) break;
-			if (next == AgsFrame::Next::TooLarge) {
-				fprintf(stderr, "kyty-ags-adapter: message larger than 1 MiB, stopping\n");
+			const auto next = MygsFrame::Take(buffer, payload);
+			if (next == MygsFrame::Next::NeedMore) break;
+			if (next == MygsFrame::Next::TooLarge) {
+				fprintf(stderr, "kytyps5-adapter: message larger than 1 MiB, stopping\n");
 				QCoreApplication::exit(2);
 				return;
 			}

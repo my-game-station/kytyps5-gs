@@ -141,7 +141,7 @@ public:
 	static constexpr int MIN_SCREEN_SIZE = 320;
 	static constexpr int MAX_SCREEN_SIZE = 16384;
 
-	// Standard sizes still exposed by the AGS preference schema.
+	// Standard sizes still exposed by the MyGS preference schema.
 	enum class Resolution { R1280X720, R1920X1080, R2560X1440, R3840X2160 };
 	Q_ENUM(Resolution)
 

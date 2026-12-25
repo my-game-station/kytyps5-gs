@@ -1,6 +1,6 @@
 // D2: the emulator's own Bluetooth DualSense driver must accept a uhid pad built the way the
 // Sunshine fork's bridge builds it (bus Bluetooth, real descriptor, MAC as uniq, phys
-// kyty-host-tunnel). Exit 0 = PASS, 1 = FAIL, 77 = skipped (no fixture or no /dev/uhid).
+// mygs-host-tunnel). Exit 0 = PASS, 1 = FAIL, 77 = skipped (no fixture or no /dev/uhid).
 // The driver file is compiled into this TU unchanged so its private OpenDevice() is callable.
 #include "libs/dualSenseBluetooth.cpp"
 
@@ -75,7 +75,7 @@ int main() {
 	create.type = UHID_CREATE2;
 	std::snprintf(reinterpret_cast<char*>(create.u.create2.name), sizeof(create.u.create2.name), "%s",
 	              fixture["name"].get<std::string>().c_str());
-	std::snprintf(reinterpret_cast<char*>(create.u.create2.phys), sizeof(create.u.create2.phys), "kyty-host-tunnel");
+	std::snprintf(reinterpret_cast<char*>(create.u.create2.phys), sizeof(create.u.create2.phys), "mygs-host-tunnel");
 	std::snprintf(reinterpret_cast<char*>(create.u.create2.uniq), sizeof(create.u.create2.uniq), "%s", mac.c_str());
 	create.u.create2.rd_size = static_cast<uint16_t>(descriptor.size());
 	create.u.create2.bus     = 0x05; // BUS_BLUETOOTH

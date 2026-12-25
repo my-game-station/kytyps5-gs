@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_ACTIONS_H
-#define AGS_ADAPTER_ACTIONS_H
+#ifndef MYGS_ADAPTER_ACTIONS_H
+#define MYGS_ADAPTER_ACTIONS_H
 
 // The game page's cheats, info, content, trophies and launch variant sections; the cheats values
 // and the Fetch cheats button (action.run).

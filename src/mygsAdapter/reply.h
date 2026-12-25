@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_REPLY_H
-#define AGS_ADAPTER_REPLY_H
+#ifndef MYGS_ADAPTER_REPLY_H
+#define MYGS_ADAPTER_REPLY_H
 
 #include <QJsonObject>
 #include <QString>

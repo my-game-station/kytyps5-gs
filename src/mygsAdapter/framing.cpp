@@ -2,7 +2,7 @@
 
 #include <QJsonDocument>
 
-namespace AgsFrame {
+namespace MygsFrame {
 
 QByteArray Encode(const QJsonObject& object) {
 	const auto json = QJsonDocument(object).toJson(QJsonDocument::Compact);
@@ -38,4 +38,4 @@ Next Take(QByteArray& buffer, QByteArray& payload) {
 	return Next::Message;
 }
 
-} // namespace AgsFrame
+} // namespace MygsFrame

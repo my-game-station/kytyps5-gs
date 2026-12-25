@@ -67,7 +67,7 @@ QJsonObject PresetEnv(const QString& adapter_dir) {
 	const auto  preset = Common::U59Preset::Load(dirs);
 	QJsonObject env;
 	if (preset.status != Common::U59Preset::Status::Loaded) {
-		fprintf(stderr, "kyty-ags-adapter: %s\n", Common::U59Preset::Describe(preset).c_str());
+		fprintf(stderr, "kytyps5-adapter: %s\n", Common::U59Preset::Describe(preset).c_str());
 		return env;
 	}
 	for (const auto& entry: preset.entries) {
@@ -131,8 +131,8 @@ bool IsReservedEnvName(const QString& name) {
 	                                     QStringLiteral("PULSE_SINK"),
 	                                     QStringLiteral("PIPEWIRE_REMOTE"),
 	                                     QStringLiteral("PIPEWIRE_RUNTIME_DIR")};
-	return name.startsWith(QLatin1String("AGS_")) || name.startsWith(QLatin1String("MYGS_")) ||
-	       name.startsWith(QLatin1String("MSS_")) || reserved.contains(name);
+	return name.startsWith(QLatin1String("MYGS_")) || name.startsWith(QLatin1String("MSS_")) ||
+	       reserved.contains(name);
 }
 
 QString CutUtf8(const QString& text, int max_bytes) {
@@ -221,13 +221,13 @@ Reply Plan(const GameEntry& game, const QJsonObject& params, const QString& runt
 	// display.hide_cursor, display.hdr: bool; the game's own setting when absent or not a bool.
 	if (const auto v = standard[QStringLiteral("display.hide_cursor")]; v.isBool()) info.hide_cursor_enabled = v.toBool();
 	if (const auto v = standard[QStringLiteral("display.hdr")]; v.isBool()) info.hdr_enabled = v.toBool();
-	info.perf_overlay_enabled = false; // AGS draws the overlay (STANDARD.md section 8.2)
+	info.perf_overlay_enabled = false; // MyGS draws the overlay (STANDARD.md section 8.2)
 
 	// The plan for this game's contentVersion: <TITLE>-<version>.json when <TITLE>.json holds
 	// another version (its patches would write into the wrong code).
 	const auto plan_path = GameServices::CheatPlanPath(info, runtime_root);
 	if (!no_cheats && !plan_path.isEmpty()) {
-		fprintf(stderr, "kyty-ags-adapter: cheat plan %s%s\n", qPrintable(plan_path),
+		fprintf(stderr, "kytyps5-adapter: cheat plan %s%s\n", qPrintable(plan_path),
 		        QFileInfo::exists(plan_path) ? "" : " (missing: launching without cheats)");
 	}
 	// The upscaler profile: the user's _Upscalers in the runtime root, then the shipped ones.
@@ -255,7 +255,7 @@ Reply Plan(const GameEntry& game, const QJsonObject& params, const QString& runt
 		env.remove(QLatin1String(key));
 	for (const auto& key: env.keys()) {
 		if (!IsReservedEnvName(key)) continue;
-		fprintf(stderr, "kyty-ags-adapter: not passing reserved environment name %s\n",
+		fprintf(stderr, "kytyps5-adapter: not passing reserved environment name %s\n",
 		        qPrintable(key));
 		env.remove(key);
 	}

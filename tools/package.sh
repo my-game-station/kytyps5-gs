@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build the AGS extension release package from a configured and built tree.
+# Build the MyGS extension release package from a configured and built tree.
 #
 #   tools/package.sh <build-dir> <out-dir>
 #
-# Installs <build-dir> into a private staging folder, checks it against the AGS package rules
+# Installs <build-dir> into a private staging folder, checks it against the MyGS package rules
 # (docs/extensions/STANDARD.md section 3), and writes into <out-dir>:
-#   kytyps5-ags-<version>-linux-<arch>.tar.zst   (contents at the archive root)
-#   kytyps5-ags-<version>-linux-<arch>.tar.zst.sha256   ("<lowercase hex>  <file name>")
+#   kytyps5-<version>-linux-<arch>.tar.zst   (contents at the archive root)
+#   kytyps5-<version>-linux-<arch>.tar.zst.sha256   ("<lowercase hex>  <file name>")
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then
@@ -27,10 +27,10 @@ adapter=$(field adapter)
 
 arch=$(uname -m)
 case "$arch" in x86_64 | aarch64) ;; *) echo "error: unsupported architecture $arch" >&2; exit 1 ;; esac
-asset="kytyps5-ags-$version-linux-$arch.tar.zst"
+asset="kytyps5-$version-linux-$arch.tar.zst"
 
 # The only directory removed below is the one mktemp just created.
-work=$(mktemp -d "${TMPDIR:-/tmp}/kytyps5-ags-package.XXXXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/kytyps5-package.XXXXXXXX")
 [ -n "$work" ] && [ -d "$work" ] || { echo "error: mktemp failed" >&2; exit 1; }
 trap 'rm -rf -- "$work"' EXIT
 tree="$work/tree"
@@ -57,7 +57,7 @@ while IFS= read -r -d '' link; do
 	case "$real/" in "$root"/*) ;; *) echo "error: link escapes the package: $link -> $target" >&2; exit 1 ;; esac
 done < "$work/links"
 
-# The adapter, the assets and the manifest, as AGS checks them after extraction.
+# The adapter, the assets and the manifest, as MyGS checks them after extraction.
 [ -f "$root/$adapter" ] && [ -x "$root/$adapter" ] && [ ! -L "$root/$adapter" ] ||
 	{ echo "error: $adapter is not an executable file" >&2; exit 1; }
 for key in icon logo badge; do

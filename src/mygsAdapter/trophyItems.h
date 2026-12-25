@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_TROPHY_ITEMS_H
-#define AGS_ADAPTER_TROPHY_ITEMS_H
+#ifndef MYGS_ADAPTER_TROPHY_ITEMS_H
+#define MYGS_ADAPTER_TROPHY_ITEMS_H
 
 // The game page's trophies section (`cards`, sheet 1.2). Each trophy package is loaded once per
 // call and its icons are written from that same package.

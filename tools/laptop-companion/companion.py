@@ -35,7 +35,7 @@ class Transport:
             actual = hashlib.sha256(self.connection.sock.getpeercert(binary_form=True)).hexdigest()
             if not hmac.compare_digest(self.pin, actual):
                 raise ValueError('Server certificate pin mismatch; check the trusted host fingerprint')
-            self.connection.request('POST', '/kyty/v1/relay', json.dumps(payload, allow_nan=False), {'Content-Type': 'application/json'})
+            self.connection.request('POST', '/mygs/v1/relay', json.dumps(payload, allow_nan=False), {'Content-Type': 'application/json'})
             response = self.connection.getresponse()
             raw = response.read(16385)
             if len(raw) > 16384:

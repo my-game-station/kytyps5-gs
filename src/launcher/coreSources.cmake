@@ -1,5 +1,5 @@
 # Sources of kyty_launcher_core: Qt Core/Gui/Network code with no widgets. Included by the
-# launcher, the tests and (later) the AGS adapter.
+# launcher, the tests and (later) the MyGS adapter.
 set(_core_dir "${CMAKE_CURRENT_LIST_DIR}")
 set(launcher_core_sources)
 foreach(_name gameLibrary gameContent configuration emulatorCommand ownerPreferences cheatFile

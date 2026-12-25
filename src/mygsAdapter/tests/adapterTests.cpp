@@ -1,4 +1,4 @@
-// Drives the built kyty-ags-adapter over protocol 2 against a fixture runtime root and
+// Drives the built kytyps5-adapter over protocol 2 against a fixture runtime root and
 // game folder. Plain checks, no framework.
 #include "actions.h"
 #include "configuration.h"
@@ -126,9 +126,9 @@ public:
 		timer.start();
 		for (;;) {
 			QByteArray payload;
-			const auto next = AgsFrame::Take(m_buffer, payload);
-			CHECK(next != AgsFrame::Next::TooLarge);
-			if (next == AgsFrame::Next::Message) {
+			const auto next = MygsFrame::Take(m_buffer, payload);
+			CHECK(next != MygsFrame::Next::TooLarge);
+			if (next == MygsFrame::Next::Message) {
 				const auto doc = QJsonDocument::fromJson(payload);
 				CHECK(doc.isObject());
 				return doc.object();
@@ -143,7 +143,7 @@ public:
 	QJsonObject Call(const QString& method, const QJsonObject& params = {},
 	                 int timeout_ms = 30000) {
 		const int id = ++m_id;
-		WriteRaw(AgsFrame::Encode({{"id", id}, {"method", method}, {"params", params}}));
+		WriteRaw(MygsFrame::Encode({{"id", id}, {"method", method}, {"params", params}}));
 		for (;;) {
 			const auto message = Read(timeout_ms);
 			CHECK(!message.isEmpty());
@@ -161,7 +161,7 @@ public:
 	QJsonObject CallInPieces(const QString& method, const QJsonObject& params,
 	                         const QList<int>& cuts) {
 		const int  id    = ++m_id;
-		const auto frame = AgsFrame::Encode({{"id", id}, {"method", method}, {"params", params}});
+		const auto frame = MygsFrame::Encode({{"id", id}, {"method", method}, {"params", params}});
 		qsizetype  from  = 0;
 		for (const int cut: cuts) {
 			WriteRaw(frame.mid(from, cut - from));
@@ -216,7 +216,7 @@ struct Fixture {
 		for (const auto& d: {install, data, runtime, games, home})
 			CHECK(QDir().mkpath(d));
 		// An install folder like the release package: the adapter, kyty_emulator, the preset.
-		adapter = QDir(install).filePath("kyty-ags-adapter");
+		adapter = QDir(install).filePath("kytyps5-adapter");
 		CHECK(QFile::copy(QStringLiteral(KYTY_TEST_ADAPTER), adapter));
 		WriteFile(QDir(install).filePath("kyty_emulator"), "#!/bin/sh\nexit 0\n");
 		for (const auto& exe: {adapter, QDir(install).filePath("kyty_emulator")}) {
@@ -254,7 +254,7 @@ void TestManifest() {
 	bool version_ok = false;
 	for (const auto& line: lines) {
 		if (line.startsWith("version = \"") && line.endsWith('"')) {
-			version_ok = QStringLiteral(KYTY_AGS_ADAPTER_VERSION).startsWith(line.mid(11, line.size() - 12));
+			version_ok = QStringLiteral(KYTY_MYGS_ADAPTER_VERSION).startsWith(line.mid(11, line.size() - 12));
 		}
 	}
 	EXPECT(version_ok);
@@ -263,7 +263,7 @@ void TestManifest() {
 void TestHello(Session& s) {
 	const auto hello = s.Result("hello", {{"protocol", 2}});
 	EXPECT(hello["protocol"].toInt() == 2);
-	EXPECT(hello["version"].toString() == QStringLiteral(KYTY_AGS_ADAPTER_VERSION));
+	EXPECT(hello["version"].toString() == QStringLiteral(KYTY_MYGS_ADAPTER_VERSION));
 	EXPECT(Strings(hello["roles"]) == QStringList({"emulator"}));
 	EXPECT(Strings(hello["features"]) ==
 	       QStringList({"library", "page", "values", "actions", "metrics"}));
@@ -298,7 +298,7 @@ QString TestLibrary(Session& s, const Fixture& f) {
 	       QJsonObject({{"scheme", "ps5-title"}, {"value", "PPSA01234"}}));
 	EXPECT(g["version"].toString() == "01.000"); // from the fixture's param.json appVersion
 	EXPECT(!Strings(g["badges"].toArray()).contains("cheats")); // no cheat file yet
-	// Icon: the game's own small PNG, inside the game folder (a user folder for AGS).
+	// Icon: the game's own small PNG, inside the game folder (a user folder for MyGS).
 	EXPECT(g["icon"].toString() == QDir(f.game).filePath("sce_sys/icon0.png"));
 	// Cover: pic0.png is over 2 MiB, so a re-encoded PNG in the data folder.
 	const auto cover = g["cover"].toString();
@@ -321,12 +321,12 @@ QString TestLibrary(Session& s, const Fixture& f) {
 	return id;
 }
 
-// An icon is a safe relative path to a small SVG that ships in assets/ags.
+// An icon is a safe relative path to a small SVG that ships in assets/mygs.
 QSet<QString> g_icons; // every icon the adapter published in this run
 
 void ExpectIcon(const QString& icon) {
 	g_icons.insert(icon);
-	EXPECT(icon.startsWith("assets/ags/") && icon.endsWith(".svg") && !icon.contains(".."));
+	EXPECT(icon.startsWith("assets/mygs/") && icon.endsWith(".svg") && !icon.contains(".."));
 	QFileInfo file(QDir(KYTY_TEST_SOURCE_ROOT).filePath(icon));
 	EXPECT(file.isFile() && !file.isSymLink() && file.size() > 0 && file.size() <= 256 * 1024);
 }
@@ -381,7 +381,7 @@ void ExpectPageRules(const QJsonObject& page, bool game_page) {
 	QSet<QString> ids;
 	const auto    expect_id = [&ids](const QJsonValue& v) {
         const auto id = v.toString();
-        EXPECT(v.isString() && id_pattern.match(id).hasMatch() && !id.startsWith("ags.") && !id.startsWith("mygs.") &&
+        EXPECT(v.isString() && id_pattern.match(id).hasMatch() && !id.startsWith("mygs.") && !id.startsWith("mygs.") &&
 		          !ids.contains(id));
         ids.insert(id);
 	};
@@ -750,7 +750,7 @@ void TestLaunch(Session& s, const Fixture& f, const QString& id) {
 		EXPECT(env[it.key()] == it.value());
 	}
 	for (const auto& key: env.keys())
-		EXPECT(!key.startsWith("AGS_"));
+		EXPECT(!key.startsWith("MYGS_"));
 	const auto applied = plan["applied"].toObject();
 	EXPECT(applied["display.resolution"].toString() == "1918x1080");
 	EXPECT(applied["display.fps"].toInt() == 144);
@@ -902,7 +902,7 @@ void TestGamePage(Session& s, const Fixture& f, const QString& id) {
 	EXPECT(by_id["kyty.debug"]["tab"] == "advanced" && by_id["kyty.graphics"]["tab"] == "source");
 	const auto info = by_id["kyty.info"];
 	EXPECT(info["surface"] == "panel" && info["tab"] == "advanced" &&
-	       info["title"] == "Game info" && info["icon"] == "assets/ags/actions/info.svg");
+	       info["title"] == "Game info" && info["icon"] == "assets/mygs/actions/info.svg");
 	const auto info_item = info["items"].toArray().at(0).toObject();
 	EXPECT(info["items"].toArray().size() == 1 && info_item["id"] == "info" &&
 	       info_item["kind"] == "rows" && info_item["label"] == "Game info");
@@ -940,7 +940,7 @@ void TestGamePage(Session& s, const Fixture& f, const QString& id) {
 	                    {"surface", "panel"},
 	                    {"tab", "about"},
 	                    {"title", "Additional content"},
-	                    {"icon", "assets/ags/actions/content.svg"},
+	                    {"icon", "assets/mygs/actions/content.svg"},
 	                    {"items", QJsonArray {QJsonObject {
 	                                  {"id", "content"},
 	                                  {"kind", "rows"},
@@ -967,7 +967,7 @@ void TestGamePage(Session& s, const Fixture& f, const QString& id) {
 	EXPECT(variant["id"] == "launch.nocheats" && variant["kind"] == "button" &&
 	       variant["label"] == "Launch without cheats" && variant["launch"] == true);
 	ExpectIcon(variant["icon"].toString());
-	EXPECT(variant["icon"] == "assets/ags/actions/launch-nocheats.svg");
+	EXPECT(variant["icon"] == "assets/mygs/actions/launch-nocheats.svg");
 	CHECK(QFile::remove(plan_path));
 	EXPECT(!describe().second.contains("kyty.variants"));
 }
@@ -990,7 +990,7 @@ void TestCheats(Session& s, const Fixture& f, const QString& id) {
 	// No plan file yet: no entries, a hint to fetch, and the button.
 	auto section = cheats_section();
 	EXPECT(section["surface"] == "panel" && section["tab"] == "source" &&
-	       section["title"] == "Cheats" && section["icon"] == "assets/ags/actions/cheats.svg");
+	       section["title"] == "Cheats" && section["icon"] == "assets/mygs/actions/cheats.svg");
 	auto items = section["items"].toArray();
 	EXPECT(items.size() == 2);
 	auto list = items.at(0).toObject();
@@ -1005,7 +1005,7 @@ void TestCheats(Session& s, const Fixture& f, const QString& id) {
 	                    {"label", "Fetch cheats"},
 	                    {"alias", "cheats_fetch"},
 	                    {"confirm", "Download the cheat file for this game?"},
-	                    {"icon", "assets/ags/actions/fetch.svg"}}));
+	                    {"icon", "assets/mygs/actions/fetch.svg"}}));
 	EXPECT(on() == QJsonArray {});
 	// The declared default with another game key, never fetched: both written, no plan file made.
 	const auto defaults =
@@ -1336,8 +1336,8 @@ void TestFraming(const Fixture& f) {
 		auto reply = s.CallInPieces("hello", {{"protocol", 2}}, {2, 7, 20});
 		EXPECT(reply["result"].toObject()["protocol"].toInt() == 2);
 		// Two requests in one write are both answered, in order.
-		const auto two = AgsFrame::Encode({{"id", 101}, {"method", "session.started"}}) +
-		                 AgsFrame::Encode({{"id", 102}, {"method", "no.such"}});
+		const auto two = MygsFrame::Encode({{"id", 101}, {"method", "session.started"}}) +
+		                 MygsFrame::Encode({{"id", 102}, {"method", "no.such"}});
 		s.WriteRaw(two);
 		const auto first  = s.Read(10000);
 		const auto second = s.Read(10000);
@@ -1347,16 +1347,16 @@ void TestFraming(const Fixture& f) {
 		// An id that is not an integer is answered with invalid-params, echoing the id.
 		for (const QJsonValue& id:
 		     {QJsonValue("abc"), QJsonValue(1.5), QJsonValue(QJsonValue::Null)}) {
-			s.WriteRaw(AgsFrame::Encode({{"id", id}, {"method", "hello"}}));
+			s.WriteRaw(MygsFrame::Encode({{"id", id}, {"method", "hello"}}));
 			const auto bad = s.Read(10000);
 			EXPECT(bad.contains("id") && QJsonValue(bad["id"]) == id);
 			EXPECT(bad["error"]["code"].toString() == "invalid-params");
 		}
 		// A message without id is a notification: no reply, and the adapter carries on.
-		s.WriteRaw(AgsFrame::Encode({{"method", "hello"}}));
+		s.WriteRaw(MygsFrame::Encode({{"method", "hello"}}));
 		EXPECT(s.Result("hello", {{"protocol", 2}})["protocol"].toInt() == 2);
 		// params that is not an object.
-		s.WriteRaw(AgsFrame::Encode({{"id", 7}, {"method", "hello"}, {"params", 5}}));
+		s.WriteRaw(MygsFrame::Encode({{"id", 7}, {"method", "hello"}, {"params", 5}}));
 		const auto params = s.Read(10000);
 		EXPECT(params["id"].toInt() == 7 && params["error"]["code"].toString() == "invalid-params");
 	}
@@ -1406,9 +1406,9 @@ void TestUnits(const Fixture& f) {
 		EXPECT(c == 0x1F600);
 	EXPECT(AdapterLibrary::CutChars("short", 200) == "short");
 
-	// M7: names AGS reserves.
+	// M7: names MyGS reserves.
 	for (const auto* name:
-	     {"AGS_X", "AGS_SESSION_RUNTIME", "MYGS_JOB_ID", "MSS_SESSION_RUNTIME", "DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET",
+	     {"MYGS_X", "MSS_SESSION_RUNTIME", "MYGS_JOB_ID", "DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET",
 	      "XDG_RUNTIME_DIR", "GAMESCOPE_EIS_SOCKET", "PULSE_SERVER", "PULSE_SINK",
 	      "PIPEWIRE_REMOTE", "PIPEWIRE_RUNTIME_DIR"}) {
 		EXPECT(AdapterLaunch::IsReservedEnvName(name));
@@ -1637,6 +1637,6 @@ int main(int argc, char* argv[]) {
 			}
 		}
 	}
-	printf("kyty_ags_adapter: %d checks passed\n", g_checks);
+	printf("kyty_mygs_adapter: %d checks passed\n", g_checks);
 	return 0;
 }

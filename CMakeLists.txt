@@ -135,17 +135,17 @@ endif()
 
 project(Kyty${KYTY_PROJECT_NAME}${CMAKE_BUILD_TYPE}${KYTY_COMPILER} VERSION 0.11.0)
 
-# AGS extension version: the project version plus an optional suffix. Stable releases leave it empty;
+# MyGS extension version: the project version plus an optional suffix. Stable releases leave it empty;
 # testing pre-releases (tag v<X.Y.Z>-testing.<N>, built from the testing branch) pass -testing.<N>.
-# The manifest and the adapter's hello both report this string, so AGS's install check matches.
-set(AGS_VERSION_SUFFIX "" CACHE STRING "Suffix appended to the AGS extension version (e.g. -testing.1)")
-set(KYTY_AGS_VERSION "${PROJECT_VERSION}${AGS_VERSION_SUFFIX}")
-if(NOT AGS_VERSION_SUFFIX STREQUAL "" AND NOT AGS_VERSION_SUFFIX MATCHES "^-[0-9A-Za-z][0-9A-Za-z.+-]*$")
-	message(FATAL_ERROR "AGS_VERSION_SUFFIX must be empty or start with '-' (got '${AGS_VERSION_SUFFIX}')")
+# The manifest and the adapter's hello both report this string, so MyGS's install check matches.
+set(MYGS_VERSION_SUFFIX "" CACHE STRING "Suffix appended to the MyGS extension version (e.g. -testing.1)")
+set(KYTY_MYGS_VERSION "${PROJECT_VERSION}${MYGS_VERSION_SUFFIX}")
+if(NOT MYGS_VERSION_SUFFIX STREQUAL "" AND NOT MYGS_VERSION_SUFFIX MATCHES "^-[0-9A-Za-z][0-9A-Za-z.+-]*$")
+	message(FATAL_ERROR "MYGS_VERSION_SUFFIX must be empty or start with '-' (got '${MYGS_VERSION_SUFFIX}')")
 endif()
-string(LENGTH "${KYTY_AGS_VERSION}" kyty_ags_version_length)
-if(NOT KYTY_AGS_VERSION MATCHES "^[0-9A-Za-z][0-9A-Za-z.+-]*$" OR kyty_ags_version_length GREATER 32)
-	message(FATAL_ERROR "AGS extension version '${KYTY_AGS_VERSION}' is not a valid AGS version (at most 32 of [0-9A-Za-z.+-])")
+string(LENGTH "${KYTY_MYGS_VERSION}" kyty_mygs_version_length)
+if(NOT KYTY_MYGS_VERSION MATCHES "^[0-9A-Za-z][0-9A-Za-z.+-]*$" OR kyty_mygs_version_length GREATER 32)
+	message(FATAL_ERROR "MyGS extension version '${KYTY_MYGS_VERSION}' is not a valid MyGS version (at most 32 of [0-9A-Za-z.+-])")
 endif()
 
 include_directories(
@@ -1402,12 +1402,12 @@ if(LINUX)
 	add_executable(streaming_presentation_tests EXCLUDE_FROM_ALL "${KYTY_TESTS_DIR}/StreamingPresentationTests.cpp")
 	target_include_directories(streaming_presentation_tests PRIVATE "${KYTY_SOURCE_DIR}")
 
-	# AGS session socket: env selection, tolerant packets, live metrics, counter/overlay split.
+	# MyGS session socket: env selection, tolerant packets, live metrics, counter/overlay split.
 	add_executable(session_metrics_tests EXCLUDE_FROM_ALL
 		"${KYTY_TESTS_DIR}/SessionMetricsTests.cpp" "${KYTY_SOURCE_DIR}/streaming/transport.cpp")
 	target_include_directories(session_metrics_tests PRIVATE "${KYTY_SOURCE_DIR}")
 	target_compile_definitions(session_metrics_tests PRIVATE
-		KYTY_ADAPTER_SOURCE="${KYTY_SOURCE_DIR}/agsAdapter/adapter.cpp")
+		KYTY_ADAPTER_SOURCE="${KYTY_SOURCE_DIR}/mygsAdapter/adapter.cpp")
 	target_link_libraries(session_metrics_tests PRIVATE nlohmann_json::nlohmann_json Threads::Threads)
 
     add_executable(controller_audio_pipeline_producer EXCLUDE_FROM_ALL
@@ -3457,34 +3457,34 @@ if(KYTY_BUILD_LAUNCHER)
 		target_link_options(launcher PRIVATE $<$<CONFIG:Release>:-Wl,--strip-all>)
 		target_link_options(kyty_updater PRIVATE $<$<CONFIG:Release>:-Wl,--strip-all>)
 	endif()
-	# The AGS extension adapter shares kyty_launcher_core; it speaks over POSIX stdin/stdout.
+	# The MyGS extension adapter shares kyty_launcher_core; it speaks over POSIX stdin/stdout.
 	if(UNIX)
-		add_subdirectory("${KYTY_SOURCE_DIR}/agsAdapter" "${CMAKE_CURRENT_BINARY_DIR}/agsAdapter")
+		add_subdirectory("${KYTY_SOURCE_DIR}/mygsAdapter" "${CMAKE_CURRENT_BINARY_DIR}/mygsAdapter")
 
-		# AGS extension package: the manifest (rendered with PROJECT_VERSION and AGS_VERSION_SUFFIX), its
-		# assets, the licenses and libFont's fallback fonts. AGS reads myextension.toml from the repository
+		# MyGS extension package: the manifest (rendered with PROJECT_VERSION and MYGS_VERSION_SUFFIX), its
+		# assets, the licenses and libFont's fallback fonts. MyGS reads myextension.toml from the repository
 		# at the tagged commit, so a rendered stable copy (no suffix) is committed at the root; the
-		# ags_manifest test compares it with the suffix-free render and fails when it is stale.
+		# mygs_manifest test compares it with the suffix-free render and fails when it is stale.
 		configure_file("${CMAKE_CURRENT_SOURCE_DIR}/myextension.toml.in"
 			"${CMAKE_CURRENT_BINARY_DIR}/myextension.toml")
-		function(kyty_render_stable_ags_manifest)
-			set(AGS_VERSION_SUFFIX "")
+		function(kyty_render_stable_mygs_manifest)
+			set(MYGS_VERSION_SUFFIX "")
 			configure_file("${CMAKE_CURRENT_SOURCE_DIR}/myextension.toml.in"
 				"${CMAKE_CURRENT_BINARY_DIR}/myextension.stable.toml")
 		endfunction()
-		kyty_render_stable_ags_manifest()
+		kyty_render_stable_mygs_manifest()
 		install(FILES "${CMAKE_CURRENT_BINARY_DIR}/myextension.toml" DESTINATION .)
-		install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets/ags" DESTINATION assets)
+		install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets/mygs" DESTINATION assets)
 		install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" DESTINATION .)
 		install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/LICENSES" DESTINATION .)
 		if(LINUX)
-			file(GLOB kyty_ags_fonts "${KYTY_THIRD_PARTY_DIR}/tracy/profiler/src/font/Roboto-*.ttf")
-			install(FILES ${kyty_ags_fonts} DESTINATION 3rdparty/tracy/profiler/src/font)
+			file(GLOB kyty_mygs_fonts "${KYTY_THIRD_PARTY_DIR}/tracy/profiler/src/font/Roboto-*.ttf")
+			install(FILES ${kyty_mygs_fonts} DESTINATION 3rdparty/tracy/profiler/src/font)
 			install(FILES "${KYTY_THIRD_PARTY_DIR}/SPIRV-Tools/LICENSE"
 				DESTINATION 3rdparty/tracy/profiler/src/font RENAME LICENSE-Apache-2.0.txt)
 		endif()
 		if(BUILD_TESTING)
-			add_test(NAME ags_manifest COMMAND ${CMAKE_COMMAND} -E compare_files
+			add_test(NAME mygs_manifest COMMAND ${CMAKE_COMMAND} -E compare_files
 				"${CMAKE_CURRENT_SOURCE_DIR}/myextension.toml" "${CMAKE_CURRENT_BINARY_DIR}/myextension.stable.toml")
 		endif()
 	endif()

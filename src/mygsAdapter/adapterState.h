@@ -1,10 +1,10 @@
-#ifndef AGS_ADAPTER_STATE_H
-#define AGS_ADAPTER_STATE_H
+#ifndef MYGS_ADAPTER_STATE_H
+#define MYGS_ADAPTER_STATE_H
 
 #include <QString>
 
 // Machine values that are not in Kyty.ini, kept in <data>/adapter.json. <data> is the working
-// directory AGS starts the adapter in.
+// directory MyGS starts the adapter in.
 class AdapterState {
 public:
 	explicit AdapterState(QString data_dir);

@@ -78,7 +78,7 @@ restart expired effects. Disconnect and close stop rumble and send mode 0x05
 (off) to both triggers immediately, then request host release. After network loss,
 the host's separate 250 ms watchdog clears input. Reconnect explicitly after errors.
 
-POST `/kyty/v1/relay` uses `connect`, `input` and `disconnect` actions. Input carries
+POST `/mygs/v1/relay` uses `connect`, `input` and `disconnect` actions. Input carries
 opaque session, increasing sequence, connected state, Moonlight button flags,
 six axes and SI sensor triples. Successful input replies include the same session,
 `ok`, revision, lease_ms, two uint16 rumble values and trigger flags/left/right.

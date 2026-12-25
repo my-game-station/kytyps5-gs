@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_LIBRARY_H
-#define AGS_ADAPTER_LIBRARY_H
+#ifndef MYGS_ADAPTER_LIBRARY_H
+#define MYGS_ADAPTER_LIBRARY_H
 
 // library.list (STANDARD.md section 5.4): one GameEntry per game of GameLibrary, with cover and
 // icon PNG files of at most 2 MiB.

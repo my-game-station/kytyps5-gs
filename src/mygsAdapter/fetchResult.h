@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_FETCH_RESULT_H
-#define AGS_ADAPTER_FETCH_RESULT_H
+#ifndef MYGS_ADAPTER_FETCH_RESULT_H
+#define MYGS_ADAPTER_FETCH_RESULT_H
 
 // The outcome of a cheat download that finished after its call timed out. It is handed to the
 // next call for the same game within MaxAgeMs of completion and then forgotten, so an old result

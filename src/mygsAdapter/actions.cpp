@@ -198,7 +198,7 @@ QJsonObject InfoSection(const GameEntry& game) {
 	    {"surface", "panel"},
 	    {"tab", "advanced"},
 	    {"title", "Game info"},
-	    {"icon", "assets/ags/actions/info.svg"},
+	    {"icon", "assets/mygs/actions/info.svg"},
 	    {"items", QJsonArray {QJsonObject {
 	                  {"id", "info"}, {"kind", "rows"}, {"label", "Game info"}, {"rows", rows}}}}};
 }
@@ -238,7 +238,7 @@ QJsonObject ContentSection(const GameEntry& game) {
 	        {"surface", "panel"},
 	        {"tab", "about"},
 	        {"title", "Additional content"},
-	        {"icon", "assets/ags/actions/content.svg"},
+	        {"icon", "assets/mygs/actions/content.svg"},
 	        {"items", QJsonArray {item}}};
 }
 
@@ -258,7 +258,7 @@ QJsonObject VariantsSection(const GameEntry& game, const QString& runtime_root) 
 	        {"items", QJsonArray {QJsonObject {{"id", LAUNCH_WITHOUT_CHEATS},
 	                                           {"kind", "button"},
 	                                           {"label", "Launch without cheats"},
-	                                           {"icon", "assets/ags/actions/launch-nocheats.svg"},
+	                                           {"icon", "assets/mygs/actions/launch-nocheats.svg"},
 	                                           {"launch", true}}}}};
 }
 
@@ -288,14 +288,14 @@ QJsonObject CheatsSection(const GameEntry& game, const QString& runtime_root) {
 	        {"surface", "panel"},
 	        {"tab", "source"},
 	        {"title", "Cheats"},
-	        {"icon", "assets/ags/actions/cheats.svg"},
+	        {"icon", "assets/mygs/actions/cheats.svg"},
 	        {"items",
 	         QJsonArray {list, QJsonObject {{"id", "cheats.fetch"},
 	                                        {"kind", "button"},
 	                                        {"label", "Fetch cheats"},
 	                                        {"alias", "cheats_fetch"},
 	                                        {"confirm", "Download the cheat file for this game?"},
-	                                        {"icon", "assets/ags/actions/fetch.svg"}}}}};
+	                                        {"icon", "assets/mygs/actions/fetch.svg"}}}}};
 }
 
 QJsonArray CheatsOn(const GameEntry& game, const QString& runtime_root) {

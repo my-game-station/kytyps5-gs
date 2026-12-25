@@ -1,6 +1,6 @@
 #ifndef KYTY_STREAMING_METRICS_H
 #define KYTY_STREAMING_METRICS_H
-// Live metrics on the AGS session socket (STANDARD section 8). Header only and free of emulator
+// Live metrics on the MyGS session socket (STANDARD section 8). Header only and free of emulator
 // dependencies, so the protocol tests build it without the kernel or graphics.
 #include "streaming/protocol.h"
 
@@ -19,7 +19,7 @@
 
 namespace Streaming {
 
-// Catalog keys, units and types equal the adapter's hello catalog (agsAdapter/adapter.cpp).
+// Catalog keys, units and types equal the adapter's hello catalog (mygsAdapter/adapter.cpp).
 enum class Metric : uint8_t { GameFps, FrameTimeMs, GuestMemoryMb, ShaderCompiles, Count };
 constexpr size_t MetricCount = static_cast<size_t>(Metric::Count);
 

@@ -111,9 +111,9 @@ struct Group {
 	std::vector<const char*> fields;
 };
 
-// Install-relative SVG under assets/ags/sections/ named after the group key.
+// Install-relative SVG under assets/mygs/sections/ named after the group key.
 QString SectionIcon(const QString& group_key) {
-	return QStringLiteral("assets/ags/sections/%1.svg").arg(group_key.mid(6));
+	return QStringLiteral("assets/mygs/sections/%1.svg").arg(group_key.mid(6));
 }
 
 const std::vector<Group>& Groups() {
@@ -154,7 +154,7 @@ const std::vector<Group>& Groups() {
 }
 
 // Keys never offered: standard settings, path settings (PreferenceSchema::PATH_KEYS) and the
-// performance overlay, which a launch by AGS always turns off (STANDARD.md section 8.2).
+// performance overlay, which a launch by MyGS always turns off (STANDARD.md section 8.2).
 bool Hidden(const QString& key) {
 	return CoveredByStandard(key) || key == QLatin1String("elf") ||
 	       key == QLatin1String("shader_log_folder") ||

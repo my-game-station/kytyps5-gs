@@ -1,7 +1,7 @@
-#ifndef AGS_ADAPTER_ADAPTER_H
-#define AGS_ADAPTER_ADAPTER_H
+#ifndef MYGS_ADAPTER_ADAPTER_H
+#define MYGS_ADAPTER_ADAPTER_H
 
-// Method dispatch for the KytyPS5 AGS adapter (protocol 2), session.started and session.ended, and the
+// Method dispatch for the KytyPS5 MyGS adapter (protocol 2), session.started and session.ended, and the
 // Kyty.ini watcher that sends library.changed.
 #include "actions.h"
 #include "adapterState.h"
@@ -24,7 +24,7 @@ class Adapter final: public QObject {
 	Q_OBJECT
 
 public:
-	// `notify` writes one notification message (no id) to AGS.
+	// `notify` writes one notification message (no id) to MyGS.
 	Adapter(const QString& data_dir, const QString& adapter_dir,
 	        std::function<void(const QJsonObject&)> notify, QObject* parent = nullptr);
 	~Adapter() override;

@@ -1,4 +1,4 @@
-// AGS session socket: environment selection, tolerant packet handling, live metrics, the
+// MyGS session socket: environment selection, tolerant packet handling, live metrics, the
 // counter/overlay split and the metrics-only connection.
 #include "common/debugCounters.h"
 #include "streaming/metrics.h"
@@ -43,40 +43,34 @@ static bool Wait(const std::function<bool()>& condition, int milliseconds = 3000
 // ---- environment selection ----------------------------------------------------------------
 
 static void TestEnvSelection() {
-	const auto ags = SelectSessionSocket("/run/ags.sock", "1");
-	Check(ags.source == SessionSocketSource::Ags && std::strcmp(ags.path, "/run/ags.sock") == 0,
-	      "AGS socket with protocol 1 is used");
-	const auto ags2 = SelectSessionSocket("/run/ags.sock", "2");
-	Check(ags2.source == SessionSocketSource::Ags && std::strcmp(ags2.path, "/run/ags.sock") == 0,
-	      "AGS socket with protocol 2 is used");
+	const auto mygs = SelectSessionSocket("/run/mygs.sock", "1");
+	Check(mygs.source == SessionSocketSource::Mygs && std::strcmp(mygs.path, "/run/mygs.sock") == 0,
+	      "MyGS socket with protocol 1 is used");
+	const auto mygs2 = SelectSessionSocket("/run/mygs.sock", "2");
+	Check(mygs2.source == SessionSocketSource::Mygs && std::strcmp(mygs2.path, "/run/mygs.sock") == 0,
+	      "MyGS socket with protocol 2 is used");
 	for (const char* protocol: {static_cast<const char*>(nullptr), "", "3", "0", "1 ", "01", "2 "}) {
-		const auto choice = SelectSessionSocket("/run/ags.sock", protocol);
+		const auto choice = SelectSessionSocket("/run/mygs.sock", protocol);
 		Check(choice.path == nullptr && choice.source == SessionSocketSource::ProtocolMismatch,
-		      "AGS socket without protocol 1 or 2 is ignored");
+		      "MyGS socket without protocol 1 or 2 is ignored");
 		Check(OverlayToggleAllowed(choice), "an unusable socket leaves F2 enabled");
 	}
 	Check(SelectSessionSocket("", "1").source == SessionSocketSource::None, "empty socket is unset");
-	Check(!OverlayToggleAllowed(ags) && OverlayToggleAllowed(SelectSessionSocket(nullptr, nullptr)),
-	      "F2 toggles are off while an AGS session socket is in use");
+	Check(!OverlayToggleAllowed(mygs) && OverlayToggleAllowed(SelectSessionSocket(nullptr, nullptr)),
+	      "F2 toggles are off while a MyGS session socket is in use");
 
-	unsetenv("AGS_SESSION_SOCKET");
-	unsetenv("AGS_SESSION_PROTOCOL");
-	setenv("KYTY_STREAM_SOCKET", "/run/old.sock", 1);
-	Check(SessionSocket() == nullptr, "legacy capture environment is ignored");
-	setenv("AGS_SESSION_SOCKET", "/run/ags.sock", 1);
-	Check(SessionSocket() == nullptr, "AGS socket without protocol is ignored");
-	setenv("AGS_SESSION_PROTOCOL", "1", 1);
-	Check(std::strcmp(SessionSocket(), "/run/ags.sock") == 0, "environment AGS name");
-	setenv("AGS_SESSION_PROTOCOL", "2", 1);
-	Check(std::strcmp(SessionSocket(), "/run/ags.sock") == 0, "environment AGS protocol 2");
-	setenv("MSS_SESSION_SOCKET", "/run/mss.sock", 1);
-	Check(SessionSocket() == nullptr, "an MSS socket is read with its own protocol, not the AGS one");
-	setenv("MSS_SESSION_PROTOCOL", "2", 1);
-	Check(std::strcmp(SessionSocket(), "/run/mss.sock") == 0, "the MSS names win over the AGS names");
 	unsetenv("MSS_SESSION_SOCKET");
 	unsetenv("MSS_SESSION_PROTOCOL");
-	unsetenv("AGS_SESSION_SOCKET");
-	unsetenv("AGS_SESSION_PROTOCOL");
+	setenv("KYTY_STREAM_SOCKET", "/run/old.sock", 1);
+	Check(SessionSocket() == nullptr, "legacy capture environment is ignored");
+	setenv("MSS_SESSION_SOCKET", "/run/mygs.sock", 1);
+	Check(SessionSocket() == nullptr, "MyGS socket without protocol is ignored");
+	setenv("MSS_SESSION_PROTOCOL", "1", 1);
+	Check(std::strcmp(SessionSocket(), "/run/mygs.sock") == 0, "the socket under protocol 1");
+	setenv("MSS_SESSION_PROTOCOL", "2", 1);
+	Check(std::strcmp(SessionSocket(), "/run/mygs.sock") == 0, "the socket under protocol 2");
+	unsetenv("MSS_SESSION_SOCKET");
+	unsetenv("MSS_SESSION_PROTOCOL");
 	unsetenv("KYTY_STREAM_SOCKET");
 }
 

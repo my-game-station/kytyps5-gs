@@ -10,7 +10,7 @@ is 1,100 commits; the merge conflicted in 174 files.
   read-back for the sponge level (`KYTY_READBACK_EAGER_WRITES`), lane-local compute (`KYTY_LANE_LOCAL`).
 - Shipped shader lists (`PipelineLists/`), Precompile, shader list export, cross-version list matching.
 - Per-title presets `u59-preset.<TITLE_ID>.json`, installed next to the emulator. The launcher applies
-  them; under AGS the emulator applies them itself (`KYTY_TITLE_PRESET` unset).
+  them; under MyGS the emulator applies them itself (`KYTY_TITLE_PRESET` unset).
 - Launcher: Recommended settings per game, "Faster GPU synchronisation (experimental)", 1920x1080
   default window, CPU check.
 - The GPU hang fix for compute dispatches writing through computed addresses (BDA store log), native
@@ -24,7 +24,7 @@ is 1,100 commits; the merge conflicted in 174 files.
 
 ## Kept from this fork
 
-AGS adapter, streaming, Linux support, Reflex low latency, frame generation (lsfg-vk), FSR2/DLSS
+MyGS adapter, streaming, Linux support, Reflex low latency, frame generation (lsfg-vk), FSR2/DLSS
 upscaler, native resolution, per-version cheats, hang watchdog, pipeline-journal migration and
 fast-first prefetch, CMASK fast-clear check, Linux `KYTY_CPU_RESERVE`, the whole-DWORD scalar bounds
 check, unconditional buffer-range and invalidation fixes. Aftermath and the splash screen stay removed
@@ -32,6 +32,6 @@ check, unconditional buffer-range and invalidation fixes. Aftermath and the spla
 
 ## Verification (Linux, RTX 3090)
 
-AGS workflow tests 17/17; int22 supplemental tests 78/78; full GPU compute suite and its 16 variants
+MyGS workflow tests 17/17; int22 supplemental tests 78/78; full GPU compute suite and its 16 variants
 17/17. Astro Bot 01.019 runs with its title preset (180 s, two level loads, no errors). Windows and
 the int22 Linux package are unverified.

@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_LAUNCH_PLAN_H
-#define AGS_ADAPTER_LAUNCH_PLAN_H
+#ifndef MYGS_ADAPTER_LAUNCH_PLAN_H
+#define MYGS_ADAPTER_LAUNCH_PLAN_H
 
 // launch.plan (protocol 2): kyty_emulator next to the adapter, BuildEmulatorArgs with
 // the `standard` map and the `values` applied, cwd and writable = runtime_root, u59 preset env.
@@ -19,7 +19,7 @@ namespace AdapterLaunch {
 // `text` cut to at most `max_bytes` UTF-8 bytes on a character boundary.
 [[nodiscard]] QString CutUtf8(const QString& text, int max_bytes);
 
-// Env names AGS owns for the game's session (STANDARD.md section 5.4): the `AGS_` prefix and the
+// Env names MyGS owns for the game's session (STANDARD.md section 5.4): the `MYGS_` prefix and the
 // display, audio and runtime-dir names. A plan that sets one is rejected, so none is emitted.
 [[nodiscard]] bool IsReservedEnvName(const QString& name);
 

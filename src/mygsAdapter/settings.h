@@ -1,5 +1,5 @@
-#ifndef AGS_ADAPTER_SETTINGS_H
-#define AGS_ADAPTER_SETTINGS_H
+#ifndef MYGS_ADAPTER_SETTINGS_H
+#define MYGS_ADAPTER_SETTINGS_H
 
 // The settings schema (page.describe builds pages from it), values.get and values.set, converted
 // from PreferenceSchema / OwnerPreferences and stored in Kyty.ini, plus runtime_root in
@@ -17,7 +17,7 @@ struct GameEntry;
 
 namespace AdapterSettings {
 
-// Keys owned by AGS standard settings; never in the schema.
+// Keys owned by MyGS standard settings; never in the schema.
 [[nodiscard]] bool CoveredByStandard(const QString& key);
 
 // The schema fields, in order, with groups as flat headings.
@@ -33,7 +33,7 @@ namespace AdapterSettings {
 // A typed value as the GameSettings string, after a type check; false when the type is wrong.
 [[nodiscard]] bool Stored(const QJsonObject& field, const QJsonValue& value, QString* out);
 
-// Applies player values (location "player", already merged by AGS) to a copy of a game's
+// Applies player values (location "player", already merged by MyGS) to a copy of a game's
 // configuration for launch.plan. Unknown keys and machine keys are ignored. Returns false with
 // `error` set when a known value is invalid; `applied` gets every value used.
 [[nodiscard]] bool ApplyPlayer(Configuration& info, const QJsonObject& player, QJsonObject* applied,

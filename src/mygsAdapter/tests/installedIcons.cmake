@@ -1,11 +1,11 @@
-# ctest kyty_ags_adapter_install: install the build into a temp prefix, then run the adapter tests
+# ctest kyty_mygs_adapter_install: install the build into a temp prefix, then run the adapter tests
 # with KYTY_TEST_INSTALL_ROOT set so every published icon must exist in the installed tree.
 # The install needs the full build (launcher, emulator); the release workflow has it.
 if(NOT EXISTS "${BUILD_DIR}/launcher/kyty_launcher")
 	message("SKIP: launcher not built, no installable tree")
 	return()
 endif()
-set(prefix "${BUILD_DIR}/ags-install-test")
+set(prefix "${BUILD_DIR}/mygs-install-test")
 file(REMOVE_RECURSE "${prefix}")
 execute_process(COMMAND "${CMAKE_COMMAND}" --install "${BUILD_DIR}" --prefix "${prefix}"
 	RESULT_VARIABLE rc OUTPUT_QUIET)

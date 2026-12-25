@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ags/icon.png" width="128" alt="">
+  <img src="assets/mygs/icon.png" width="128" alt="">
 </p>
 
 <h1 align="center">KytyPS5 for MyGS</h1>
@@ -34,9 +34,9 @@ The emulator also runs on its own: the Qt launcher (`kyty_launcher`) is kept as 
   [int21 stability](docs/INT21-STABILITY-OCT25.md) and the [hang watchdog](docs/HANG-WATCHDOG.md).
 - **Controllers:** DualSense audio, haptics and gyro through the virtual controller MyGS provides
   ([controller audio](docs/dualsense-controller-audio.md)).
-- **MyGS integration:** the `kyty-ags-adapter` (MyGS extension protocol 2: library, settings and game
+- **MyGS integration:** the `kytyps5-adapter` (MyGS extension protocol 2: library, settings and game
   pages, cheats, trophies, additional content, metrics). Streamscope captures the emulator's
-  fullscreen SDL/Vulkan window inside its nested display. The [MyGS session socket](docs/AGS_SESSION.md)
+  fullscreen SDL/Vulkan window inside its nested display. The [MyGS session socket](docs/MYGS_SESSION.md)
   carries subscribed emulator metrics. Resolution, frame rate, full screen, hide cursor and HDR
   come from MyGS settings. The standalone launcher and local MyGS launches use the normal window and
   their fullscreen preference. HDR stays off for now: the MyGS stream is 8-bit SDR, and HDR output
@@ -511,7 +511,7 @@ upscaler replaced and why any others kept the game's pass.
 ## Install as a MyGS add-on
 
 This repository is a MyGS emulator add-on (`myextension.toml`,
-adapter `kyty-ags-adapter`). MyGS installs the release
+adapter `kytyps5-adapter`). MyGS installs the release
 package for the latest release and falls back to a source build when the release has none.
 
 The release package is Linux x86_64 only. On aarch64 there is no matching package, so MyGS falls back to a
@@ -536,7 +536,7 @@ Building from source (the MyGS fallback) needs:
 ### Releases: stable and testing
 
 Two branches feed releases. `main` holds the stable versions; `testing` is ahead of `main` and holds
-versions that are not yet tested. The tag name selects the channel, and the `ags-release.yml` workflow
+versions that are not yet tested. The tag name selects the channel, and the `mygs-release.yml` workflow
 refuses a tag whose commit is not on the matching branch:
 
 | Tag | Built from | GitHub release | MyGS channel | Manifest version |
@@ -554,31 +554,31 @@ To cut a stable release from `main`:
 
 1. Bump `project(... VERSION x.y.z)` in `CMakeLists.txt` (numbers only).
 2. Configure, then copy the rendered manifest to the repository root and commit it:
-   `cp _Build/linux/myextension.toml myextension.toml`. `ctest --test-dir _Build/linux -R ags_manifest`
+   `cp _Build/linux/myextension.toml myextension.toml`. `ctest --test-dir _Build/linux -R mygs_manifest`
    fails while the committed copy differs from the stable manifest rendered from `myextension.toml.in`.
    The template is rendered by `configure_file`; the only variables in it are `PROJECT_VERSION` and
-   `AGS_VERSION_SUFFIX`, and it must not contain other `${...}` or `@VAR@` text.
+   `MYGS_VERSION_SUFFIX`, and it must not contain other `${...}` or `@VAR@` text.
 3. Push `main`, tag the commit on `main` `vx.y.z` (the tag must equal `v` plus the project version) and
    push the tag. The workflow builds, tests and packages the release and uploads
-   `kytyps5-ags-<version>-linux-<arch>.tar.zst` and its `.sha256` to a full GitHub release.
+   `kytyps5-<version>-linux-<arch>.tar.zst` and its `.sha256` to a full GitHub release.
 
 To cut a testing release from `testing`:
 
 1. Bump the project version on `testing` to the version the testing build leads up to, and commit the
    rendered stable manifest as above (the committed `myextension.toml` never carries the suffix).
 2. Push `testing`, tag the commit on `testing` `vx.y.z-testing.n` and push the tag. The workflow
-   configures with `-DAGS_VERSION_SUFFIX=-testing.n`, so the packaged manifest and the adapter's `hello`
-   both report `x.y.z-testing.n`, uploads `kytyps5-ags-x.y.z-testing.n-linux-<arch>.tar.zst` and its
+   configures with `-DMYGS_VERSION_SUFFIX=-testing.n`, so the packaged manifest and the adapter's `hello`
+   both report `x.y.z-testing.n`, uploads `kytyps5-x.y.z-testing.n-linux-<arch>.tar.zst` and its
    `.sha256`, and publishes the GitHub release as a pre-release.
 
 The workflow refuses a tag whose committed `myextension.toml` declares no `[[channels]]`, or none
 that takes the tag (with its pre-release flag). `testing` must therefore carry `main`'s `[[channels]]`
 (merge `main` into `testing`) before a testing tag is cut.
 
-To build a testing version locally, add `-DAGS_VERSION_SUFFIX=-testing.n` to the configure command.
+To build a testing version locally, add `-DMYGS_VERSION_SUFFIX=-testing.n` to the configure command.
 
 To build the package locally: `tools/package.sh _Build/linux out` after building `launcher`,
-`kyty_emulator` and `kyty-ags-adapter`.
+`kyty_emulator` and `kytyps5-adapter`.
 
 ### Cheat files
 
@@ -593,7 +593,7 @@ For a game whose `sce_sys/param.json` `contentVersion` is `<version>`:
 
 The adapter's launch plan, the **Cheats** list, **Fetch cheats** and **Launch without cheats** all
 follow this rule, so two installed versions of a game keep separate cheat files and selections. The
-adapter logs the file it passes as `kyty-ags-adapter: cheat plan <path>`.
+adapter logs the file it passes as `kytyps5-adapter: cheat plan <path>`.
 
 ### AI Use
 

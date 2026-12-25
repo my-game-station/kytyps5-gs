@@ -130,7 +130,7 @@ void Transport::Run(std::stop_token stop) {
 				break;
 			}
 			const auto& type = packet["type"].get_ref<const std::string&>();
-			// AGS can welcome with its highest supported version. Our hello selects v1.
+			// MyGS can welcome with its highest supported version. Our hello selects v1.
 			if (type == "welcome") continue;
 			if (type == "accepted" && hello_sent && packet.contains("version") &&
 			    packet["version"].is_number_integer() && packet["version"] == 1 &&
@@ -147,14 +147,14 @@ void Transport::Run(std::stop_token stop) {
 				if (accepted && ParseMetricsSubscribe(packet, next))
 					set_subscription(next);
 				else if (accepted && unknown_types.First("metrics.subscribe(malformed)"))
-					std::fprintf(stderr, "AGS session: ignoring malformed metrics.subscribe\n");
+					std::fprintf(stderr, "MyGS session: ignoring malformed metrics.subscribe\n");
 				continue;
 			}
 			if (unknown_types.First(type)) {
 				const bool printable = std::all_of(type.begin(), type.end(), [](unsigned char c) {
 					return c >= 0x20 && c < 0x7f;
 				});
-				std::fprintf(stderr, "AGS session: ignoring unknown packet type \"%.40s\"\n",
+				std::fprintf(stderr, "MyGS session: ignoring unknown packet type \"%.40s\"\n",
 				             printable ? type.c_str() : "<non-printable>");
 			}
 		}

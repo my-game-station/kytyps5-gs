@@ -123,12 +123,10 @@ void FpsStatsShutdown() noexcept {
 }
 
 std::string FpsStatsFilePath() {
-	for (const char* name: {"MSS_SESSION_FPS_FILE", "AGS_SESSION_FPS_FILE"}) {
-		if (const char* path = std::getenv(name); path != nullptr && path[0] == '/') return path;
-	}
+	if (const char* path = std::getenv("MSS_SESSION_FPS_FILE"); path != nullptr && path[0] == '/') return path;
 	const char*       runtime = std::getenv("XDG_RUNTIME_DIR");
 	const std::string base =
-	    runtime != nullptr && runtime[0] != '\0' ? std::string(runtime) + "/kyty-host" : "/tmp";
+	    runtime != nullptr && runtime[0] != '\0' ? std::string(runtime) + "/mygs-host" : "/tmp";
 	return base + "/metrics-fps.json";
 }
 

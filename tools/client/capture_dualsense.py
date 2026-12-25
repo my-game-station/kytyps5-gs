@@ -11,7 +11,7 @@ def find():
         ev = dict(l.split('=', 1) for l in (node / 'device/uevent').read_text().splitlines() if '=' in l)
         bus, vid, pid = ev.get('HID_ID', '::').split(':')
         if bus == '0005' and vid.upper() == '0000054C' and pid.upper() in ('00000CE6', '00000DF2') \
-                and ev.get('HID_PHYS') != 'kyty-host-tunnel':
+                and ev.get('HID_PHYS') != 'mygs-host-tunnel':
             return node, ev, int(vid, 16), int(pid, 16)
     sys.exit('No Bluetooth DualSense found (pair it first).')
 

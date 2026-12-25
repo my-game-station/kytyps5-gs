@@ -11,8 +11,8 @@
 #include <QFileInfo>
 #include <QJsonArray>
 
-#ifndef KYTY_AGS_ADAPTER_VERSION
-#error "KYTY_AGS_ADAPTER_VERSION must be defined by CMake (project version)"
+#ifndef KYTY_MYGS_ADAPTER_VERSION
+#error "KYTY_MYGS_ADAPTER_VERSION must be defined by CMake (project version)"
 #endif
 
 namespace {
@@ -35,7 +35,7 @@ QJsonObject Metric(const char* key, const char* label, const char* unit, const c
 Adapter::Adapter(const QString& data_dir, const QString& adapter_dir,
                  std::function<void(const QJsonObject&)> notify, QObject* parent)
     : QObject(parent), m_state(data_dir), m_adapter_dir(adapter_dir), m_notify(std::move(notify)) {
-	// A download that finished after its action.run gave up still reaches AGS.
+	// A download that finished after its action.run gave up still reaches MyGS.
 	connect(&m_fetcher, &CheatFetcher::Imported, this, [this](const QString& game) {
 		m_notify(
 		    QJsonObject {{"method", "page.changed"}, {"params", QJsonObject {{"game", game}}}});
@@ -81,7 +81,7 @@ void Adapter::Watch() {
 Reply Adapter::Hello() const {
 	return Reply::Success({
 	    {"protocol", 2},
-	    {"version", QStringLiteral(KYTY_AGS_ADAPTER_VERSION)},
+	    {"version", QStringLiteral(KYTY_MYGS_ADAPTER_VERSION)},
 	    {"roles", QJsonArray {"emulator"}},
 	    {"features", QJsonArray {"library", "page", "values", "actions", "metrics"}},
 	    {"controllers",
@@ -249,7 +249,7 @@ Reply Adapter::Call(const QString& method, const QJsonObject& params) {
 		if (game == nullptr) m_library_dirty = true;
 		if (result.Ok() &&
 		    params[QStringLiteral("values")].toObject().contains(QStringLiteral("runtime_root"))) {
-			// Watch the new root's Kyty.ini and tell AGS that the library may differ.
+			// Watch the new root's Kyty.ini and tell MyGS that the library may differ.
 			Reply ignored;
 			if (Ready(&ignored)) m_notify(QJsonObject {{"method", "library.changed"}});
 		}
