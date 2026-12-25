@@ -7,8 +7,8 @@
 <p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS add-on for Linux.</b></p>
 
 <p align="center">
-  <img src="docs/screenshots/astro-bot-in-mygs.jpg" width="420" alt="Astro Bot's page in MyGS">
-  <img src="docs/screenshots/ps5-01.png" width="420" alt="Astro Bot running in KytyPS5">
+  <img src="docs/screenshots/astro-bot-in-mygs.jpg" width="400" alt="Astro Bot's page in MyGS">
+  <img src="docs/screenshots/ps5-01.png" width="400" alt="Astro Bot running in KytyPS5">
 </p>
 
 <p align="center"><sub>Astro Bot in MyGS, and running in KytyPS5.</sub></p>
