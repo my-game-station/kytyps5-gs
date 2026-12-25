@@ -6,11 +6,6 @@
 
 <p align="center"><b>A PlayStation 5 emulator in development, packaged as a MyGS extension for Linux.</b></p>
 
-<p align="center">
-  <img src="docs/screenshots/ps5-01.png" width="400" alt="Astro Bot running in KytyPS5">
-  <img src="docs/screenshots/ps5-02.png" width="400" alt="Demon's Souls running in KytyPS5">
-</p>
-
 A modified build of the [KytyPS5](https://github.com/Jetsku/KytyPS5) PlayStation 5 emulator,
 packaged as an extension for [MyGS](https://github.com/my-game-station). It carries its own compatibility, stability and performance
 work on top of upstream, plus the adapter that lets MyGS list, configure, launch and capture games.
@@ -96,43 +91,6 @@ Community game test results are available in the
 
 Compatibility, stability, and performance can vary between versions. You may encounter crashes
 or graphical glitches, so please include the version you tested when reporting an issue.
-
-## Screenshots
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <strong>Astro Bot</strong><br>
-      <img src="docs/screenshots/ps5-01.png" width="300" alt="Astro Bot running in KytyPS5">
-    </td>
-    <td align="center">
-      <strong>Dreaming Sarah</strong><br>
-      <img src="docs/screenshots/ps5-03.png" width="300" alt="Dreaming Sarah running in KytyPS5">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <strong>Neptunia ReVerse</strong><br>
-      <img src="docs/screenshots/ps5-04.png" width="300" alt="Neptunia ReVerse running in KytyPS5">
-    </td>
-    <td align="center">
-      <strong>SILENT HILL: The Short Message</strong><br>
-      <img src="docs/screenshots/ps5-05.png" width="300" alt="SILENT HILL: The Short Message running in KytyPS5">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <strong>Demon's Souls</strong><br>
-      <img src="docs/screenshots/ps5-02.png" width="300" alt="Demon's Souls running in KytyPS5">
-    </td>
-    <td align="center">
-      <strong>UFC 6</strong><br>
-      <img src="docs/screenshots/ps5-06.jpg" width="300" alt="UFC 6 running in KytyPS5">
-    </td>
-  </tr>
-</table>
-
-<p align="center"><em>And many more...</em></p>
 
 ## Contributing
 
