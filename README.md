@@ -1,7 +1,7 @@
 # KytyPS5-AGS
 
 A modified build of the [KytyPS5](https://github.com/Jetsku/KytyPS5) PlayStation 5 emulator,
-packaged as an emulator extension for [AGS](https://github.com/ali-commits) (a game host that
+packaged as an emulator extension for [MyGS](https://github.com/my-game-station) (a game host that
 streams to phones, laptops and TVs). It carries its own compatibility, stability and performance
 work on top of upstream, plus the adapter that lets AGS list, configure, launch and capture games.
 
@@ -35,7 +35,7 @@ Release notes: [docs/release-notes.md](docs/release-notes.md).
 ## Install
 
 In AGS open **Settings**, **Emulators**, **Add emulator**, paste
-`https://github.com/ali-commits/KytyPS5-AGS` and confirm. AGS installs the latest release package
+`https://github.com/my-game-station/kytyps5-gs` and confirm. AGS installs the latest release package
 (Linux x86_64) and keeps your existing saves, trophies and settings when you point the
 `runtime_root` setting at an existing KytyPS5 folder. Stable releases are built from `main`; testing
 versions from the `testing` branch are GitHub pre-releases and show in AGS's Testing channel. Details,
@@ -44,7 +44,7 @@ source builds and the release steps are under [Install as an AGS extension](#ins
 To build it yourself, clone with submodules:
 
 ```bash
-git clone --recurse-submodules https://github.com/ali-commits/KytyPS5-AGS.git
+git clone --recurse-submodules https://github.com/my-game-station/kytyps5-gs.git
 ```
 
 and follow [Building](#building).
@@ -503,7 +503,7 @@ upscaler replaced and why any others kept the game's pass.
 
 This repository is an AGS emulator extension (`myextension.toml`,
 adapter `kyty-ags-adapter`). In AGS open **Settings**, **Emulators**,
-**Add emulator**, paste `https://github.com/ali-commits/KytyPS5-AGS` and confirm. AGS installs the release
+**Add emulator**, paste `https://github.com/my-game-station/kytyps5-gs` and confirm. AGS installs the release
 package for the latest release and falls back to a source build when the release has none.
 
 The release package is Linux x86_64 only. On aarch64 there is no matching package, so AGS falls back to a

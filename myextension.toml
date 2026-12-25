@@ -34,7 +34,7 @@ sha256_asset = "{asset}.sha256"
 depends = ["cmake", "ninja", "clang", "clang++", "ld.lld", "glslangValidator", "git", "pkg-config", "qmake6"]
 submodules = true
 build = [
-  ["cmake", "-S", ".", "-B", "_Build/ags", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DKYTY_EMULATOR_IPO=ON", "-DKYTY_BUILD_ORIGIN=Fork", "-DKYTY_BUILD_REPOSITORY=ali-commits/KytyPS5-AGS", "-DBUILD_TESTING=OFF", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++"],
+  ["cmake", "-S", ".", "-B", "_Build/ags", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DKYTY_EMULATOR_IPO=ON", "-DKYTY_BUILD_ORIGIN=Fork", "-DKYTY_BUILD_REPOSITORY=my-game-station/kytyps5-gs", "-DBUILD_TESTING=OFF", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++"],
   ["cmake", "--build", "_Build/ags", "--target", "launcher", "kyty_emulator", "kyty-ags-adapter", "--parallel"],
 ]
 stage = [

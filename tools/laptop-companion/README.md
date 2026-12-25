@@ -17,7 +17,7 @@ needs access to its hidraw device for SDL HIDAPI; if it is unavailable, check
 udev/uaccess permissions. SDL2 2.0.18 or newer is required; current SDL2 is preferred.
 
 The included `70-kyty-dualsense-bluetooth.rules` grants the active desktop user
-access to Bluetooth DualSense `054c:0ce6` only. It is installed on `thinker`.
+access to Bluetooth DualSense `054c:0ce6` only.
 For another laptop, install it into `/etc/udev/rules.d/`, reload udev rules and
 reconnect the controller:
 

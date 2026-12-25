@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'ali-commits/KytyPS5-AGS'
+    if: github.repository == 'my-game-station/kytyps5-gs'
     runs-on: ubuntu-24.04
     outputs:
       prerelease: ${{ steps.channel.outputs.prerelease }}
@@ -160,7 +160,7 @@ jobs:
 
   release:
     needs: build
-    if: github.repository == 'ali-commits/KytyPS5-AGS'
+    if: github.repository == 'my-game-station/kytyps5-gs'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
